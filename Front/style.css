@@ -1,0 +1,237 @@
+/*
+    Author: Your Name
+    Date: August 21, 2025
+    Description: CSS responsivo para una interfaz de gestión de productos usando unidades vw/vh.
+*/
+
+:root {
+    /* Variables de Color */
+    --primary-color: #007bff;
+    --secondary-color: #6c757d;
+    --success-color: #28a745;
+    --danger-color: #dc3545;
+    --warning-color: #ffc107;
+    --info-color: #17a2b8;
+    --light-color: #f8f9fa;
+    --dark-color: #343a40;
+    --border-color: #dee2e6;
+    
+    /* Variables de Tipografía y Espaciado */
+    --font-family: 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    --heading-font-size: 3.5vh;
+    --card-title-font-size: 2.5vh;
+    --body-font-size: 1.8vh;
+    --padding-sm: 1vh;
+    --padding-md: 2vh;
+    --margin-sm: 1vh;
+    --margin-md: 2vh;
+    
+    /* Variables de Diseño */
+    --container-width: 90vw;
+    --box-shadow: 0 0.5vh 0.7vh rgba(0, 0, 0, 0.1);
+}
+
+body {
+    font-family: var(--font-family);
+    background-color: var(--light-color);
+    margin: 0;
+    padding: 0;
+    color: var(--dark-color);
+    line-height: 1.6;
+    font-size: var(--body-font-size);
+}
+
+.container {
+    width: var(--container-width);
+    margin: 3vh auto;
+    padding: var(--padding-md);
+    background-color: white;
+    border-radius: 1vh;
+    box-shadow: var(--box-shadow);
+}
+
+h1.text-center {
+    color: var(--dark-color);
+    margin-bottom: var(--margin-md);
+    font-size: var(--heading-font-size);
+    font-weight: 600;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.card {
+    border: 0.1vh solid var(--border-color);
+    border-radius: 1vh;
+    box-shadow: var(--box-shadow);
+    margin-bottom: var(--margin-md);
+    transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+}
+
+.card:hover {
+    transform: translateY(-0.5vh);
+    box-shadow: 0 1vh 1.5vh rgba(0, 0, 0, 0.15);
+}
+
+.card-body {
+    padding: var(--padding-md);
+}
+
+.card-title {
+    color: var(--dark-color);
+    font-size: var(--card-title-font-size);
+    font-weight: 500;
+    border-bottom: 0.2vh solid var(--primary-color);
+    padding-bottom: 0.5vh;
+    margin-bottom: 1.5vh;
+}
+
+/* Estilos de Formulario */
+.form-group {
+    margin-bottom: 1.5vh;
+}
+
+.form-group label {
+    font-weight: 500;
+    color: var(--secondary-color);
+    display: block;
+    margin-bottom: 0.5vh;
+    font-size: 1.6vh;
+}
+
+.form-control {
+    width: 100%;
+    padding: 1.5vh 2vh;
+    font-size: 1.8vh;
+    border: 0.1vh solid var(--border-color);
+    border-radius: 0.5vh;
+    transition: border-color 0.3s, box-shadow 0.3s;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+}
+
+.form-control:focus {
+    border-color: var(--primary-color);
+    outline: none;
+    box-shadow: 0 0 0 0.4vh rgba(0, 123, 255, 0.25);
+}
+
+/* Estilos de Botón */
+.btn {
+    padding: 1.5vh 3vh;
+    border: none;
+    border-radius: 0.5vh;
+    cursor: pointer;
+    font-size: 1.8vh;
+    font-weight: 600;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    text-transform: uppercase;
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.btn-primary:hover {
+    background-color: #0056b3;
+    transform: translateY(-0.2vh);
+}
+
+.btn-edit {
+    background-color: var(--warning-color);
+    color: var(--dark-color);
+    margin-right: 1vh;
+}
+
+.btn-edit:hover {
+    background-color: #e0a800;
+    transform: scale(1.05);
+}
+
+.btn-delete {
+    background-color: var(--danger-color);
+    color: white;
+}
+
+.btn-delete:hover {
+    background-color: #c82333;
+    transform: scale(1.05);
+}
+
+/* Estilos de Tabla */
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 2vh;
+}
+
+.table thead th {
+    background-color: var(--dark-color);
+    color: var(--light-color);
+    padding: 2vh;
+    text-align: left;
+    font-weight: 600;
+    letter-spacing: 0.05vh;
+}
+
+.table tbody tr {
+    transition: background-color 0.3s ease;
+}
+
+.table tbody tr:nth-child(even) {
+    background-color: var(--light-color);
+}
+
+.table tbody tr:hover {
+    background-color: #e9ecef;
+}
+
+.table tbody td {
+    padding: 2vh;
+    border-top: 0.1vh solid var(--border-color);
+}
+
+.table .actions-column {
+    white-space: nowrap;
+}
+
+/* Diseño Adaptable (Responsive) */
+@media (max-width: 768px) {
+    .container {
+        padding: var(--padding-sm);
+        margin: 1vh auto;
+    }
+    
+    .table thead {
+        display: none;
+    }
+
+    .table, .table tbody, .table tr, .table td {
+        display: block;
+        width: 100%;
+    }
+
+    .table tr {
+        margin-bottom: 1.5vh;
+        border: 0.1vh solid var(--border-color);
+        border-radius: 0.5vh;
+    }
+
+    .table td {
+        text-align: right;
+        padding-left: 50vw;
+        position: relative;
+    }
+
+    .table td::before {
+        content: attr(data-label);
+        position: absolute;
+        left: 1vh;
+        width: 45vw;
+        padding-right: 1vh;
+        white-space: nowrap;
+        text-align: left;
+        font-weight: bold;
+        color: var(--secondary-color);
+    }
+}
